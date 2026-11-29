@@ -23,7 +23,7 @@ export async function Notices() {
           {notices.map((notice) => (
             <li key={notice.id} className="min-w-0">
               <Link href={"/notices#notice-" + notice.id} className="card flex h-full flex-col gap-1 p-4 hover:underline">
-                <span className="text-sm font-semibold text-amber-hover">{noticeCategories[notice.category]}</span>
+                <span className="text-sm font-semibold text-amber-hover">{notice.urgent ? `Urgent alert · ${noticeCategories[notice.category]}` : noticeCategories[notice.category]}</span>
                 <span className="break-words font-semibold [overflow-wrap:anywhere]">{notice.title}</span>
                 <time dateTime={notice.published_at} className="mt-auto text-sm text-muted">{noticeDate.format(new Date(notice.published_at))}</time>
               </Link>

@@ -12,3 +12,14 @@ export const noticeDate = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeZone: "Asia/Kolkata",
 });
+
+const noticeDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function schoolDate(date = new Date()) {
+  return noticeDay.format(date);
+}

@@ -25,7 +25,10 @@ async function NoticeBoard() {
     <ol className="space-y-4">
       {notices.map((notice) => (
         <li id={"notice-" + notice.id} className="card p-5 md:p-7" key={notice.id}>
-          <p className="text-sm font-semibold text-brand">{noticeCategories[notice.category]}</p>
+          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-brand">
+            <span>{noticeCategories[notice.category]}</span>
+            {notice.urgent && <span className="rounded-full bg-amber-soft px-2 py-1 text-amber-hover">Urgent alert</span>}
+          </div>
           <h2 className="mt-2 text-2xl font-semibold [overflow-wrap:anywhere]">{notice.title}</h2>
           <time dateTime={notice.published_at} className="mt-2 block text-sm text-muted">{noticeDate.format(new Date(notice.published_at))}</time>
           <p className="mt-4 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere]">{notice.body}</p>
