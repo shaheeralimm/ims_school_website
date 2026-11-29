@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, Target } from "lucide-react";
+import { SchoolProfileList } from "@/components/school-profile-list";
+import { getAboutCopy, getSchoolProfiles } from "@/lib/school-content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,7 +11,8 @@ export const metadata: Metadata = {
   description: "Learn about IMS Matriculation High School, its trust, and its campus in Pakkana.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [about, management] = await Promise.all([getAboutCopy(), getSchoolProfiles("management")]);
   return (
     <>
       <section className="bg-gradient-to-br from-brand-soft/70 to-ground py-10 md:py-16">
@@ -43,10 +46,7 @@ export default function AboutPage() {
         <div>
           <p className="eyebrow text-brand">Our story</p>
           <h2 className="mt-2 text-3xl font-semibold md:text-4xl">The Pakkana campus</h2>
-          <p className="mt-4 leading-relaxed text-muted">
-            The {site.trustName} runs the school in Pakkana for families from the nearby villages and tea estates.
-            The school’s motto, “{site.tagline},” reflects its focus on learning and character.
-          </p>
+          <p className="mt-4 whitespace-pre-line leading-relaxed text-muted [overflow-wrap:anywhere]">{about.story}</p>
           <Link href="/contact" className="btn btn-outline mt-5">Plan a campus visit</Link>
         </div>
       </section>
@@ -55,15 +55,21 @@ export default function AboutPage() {
         <div className="card p-6 md:p-8">
           <Eye aria-hidden="true" className="size-7 text-brand" />
           <h2 className="mt-4 text-2xl font-semibold">Vision</h2>
-          <p className="mt-2 leading-relaxed text-muted">Help every child grow into a capable, kind, and confident citizen.</p>
+          <p className="mt-2 whitespace-pre-line leading-relaxed text-muted [overflow-wrap:anywhere]">{about.vision}</p>
         </div>
         <div className="card p-6 md:p-8">
           <Target aria-hidden="true" className="size-7 text-brand" />
           <h2 className="mt-4 text-2xl font-semibold">Mission</h2>
-          <p className="mt-2 leading-relaxed text-muted">Give children in the Nilgiris an English-medium education in a caring school community.</p>
+          <p className="mt-2 whitespace-pre-line leading-relaxed text-muted [overflow-wrap:anywhere]">{about.mission}</p>
         </div>
       </section>
 
+      {management && management.length > 0 && (
+        <section className="wrap pb-12 md:pb-16" aria-labelledby="management">
+          <h2 id="management" className="mb-5 text-3xl font-semibold text-navy">Masjid committee and school management</h2>
+          <SchoolProfileList profiles={management} />
+        </section>
+      )}
       <section className="bg-navy py-12 text-white md:py-16">
         <div className="wrap">
           <p className="eyebrow text-brand-soft">Leadership</p>
@@ -71,7 +77,10 @@ export default function AboutPage() {
           <p className="mt-3 max-w-xl leading-relaxed text-white/85">
             The school office can direct parents’ questions to the school leadership or the trust.
           </p>
-          <Link className="btn btn-amber mt-5" href="/contact">Contact the office</Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link className="btn btn-amber" href="/contact">Contact the office</Link>
+            <Link className="btn btn-light" href="/faculty">Meet our faculty and staff</Link>
+          </div>
         </div>
       </section>
     </>

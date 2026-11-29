@@ -4,7 +4,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export async function proxy(request: NextRequest) {
   const responseHeaders = { "Cache-Control": "private, no-store" };
-  const protectedPage = request.nextUrl.pathname === "/admin";
+  const protectedPage = !["/admin/login", "/admin/callback"].includes(request.nextUrl.pathname);
   let response = NextResponse.next({ request, headers: responseHeaders });
 
   // Sign-in and callbacks establish the session themselves.

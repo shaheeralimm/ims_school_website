@@ -13,6 +13,7 @@ export type PublicNotice = {
   body: string;
   category: NoticeCategory;
   published_at: string;
+  urgent: boolean;
 };
 
 export async function getNotifications(limit?: number): Promise<PublicNotice[] | null> {
@@ -27,8 +28,9 @@ export async function getNotifications(limit?: number): Promise<PublicNotice[] |
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const query = client.from("notifications")
-    .select("id, title, body, category, published_at")
+    .select("id, title, body, category, published_at, urgent")
     .eq("published", true)
+    .order("urgent", { ascending: false })
     .order("published_at", { ascending: false })
     .order("id")
     .abortSignal(AbortSignal.timeout(5000));
